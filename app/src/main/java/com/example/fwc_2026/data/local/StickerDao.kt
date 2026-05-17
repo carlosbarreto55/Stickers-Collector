@@ -18,6 +18,9 @@ interface StickerDao {
     @Query("SELECT * FROM stickers WHERE quantity = 0 ORDER BY categoryCode, number")
     fun getMissingStickers(): Flow<List<StickerEntity>>
 
+    @Query("SELECT * FROM stickers WHERE quantity = 0 ORDER BY categoryCode, number")
+    fun getMissingStickersPaged(): PagingSource<Int, StickerEntity>
+
     @Query("SELECT * FROM stickers WHERE quantity > 1 ORDER BY categoryCode, number")
     fun getRepeatedStickers(): Flow<List<StickerEntity>>
 
