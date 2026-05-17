@@ -1,5 +1,17 @@
 # Project Instructions: World Cup 2026 Sticker Tracker
 
+## 0. Memory Bank
+
+**At the beginning of every task, the agent MUST consult the memory bank.** The memory bank is the single source of truth for project context: current phase, what's done, what remains, conventions, architecture, and test strategy.
+
+Read files in this order:
+1. `memory-bank/active-context.md` — What phase we're in, what just finished, what's next. **Read first.**
+2. Any other memory-bank files relevant to the task (`decision-log.md`, `progress.md`, `test-strategy.md`, `conventions.md`, `directory-map.md`).
+
+These files are kept up to date as the project evolves. If a file looks stale or conflicts with the codebase, flag it before proceeding.
+
+---
+
 ## 1. Non-negotiables
 
 These rules are absolute. Do not violate them. If a user request would require violating one, push back and propose an alternative.
@@ -159,12 +171,14 @@ A PR that adds a feature without tests is incomplete. Mention this in the summar
 
 ## 11. Build & verify
 
-Before declaring a task done, the agent must:
+**Important:** All terminal operations for building, testing, and verifying this project must run through **PowerShell** (not WSL/bash). There is a known incompatibility between Windows and WSL in this environment that causes build failures when using WSL. Always use PowerShell to execute Gradle commands.
 
-```bash
-./gradlew :app:assembleDebug         # compiles
-./gradlew :app:lintDebug             # Android lint
-./gradlew :app:testDebugUnitTest     # JVM tests
+Before declaring a task done, the agent must run these in PowerShell:
+
+```powershell
+.\gradlew :app:assembleDebug         # compiles
+.\gradlew :app:lintDebug             # Android lint
+.\gradlew :app:testDebugUnitTest     # JVM tests
 ```
 
 If any of these fail, fix them before handing off. Do not disable lint rules or suppress warnings to make them pass — fix the underlying issue or ask.
@@ -204,5 +218,5 @@ Features like export/import, sharing missing lists, or dark mode are **post-MVP 
 
 ---
 
-*Last updated: 2026-05-11*  
+*Last updated: 2026-05-17*  
 *Status: Active*
