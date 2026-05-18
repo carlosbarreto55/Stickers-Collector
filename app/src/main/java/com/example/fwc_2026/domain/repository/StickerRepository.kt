@@ -10,6 +10,7 @@ interface StickerRepository {
     fun getAllStickers(): Flow<List<Sticker>>
     fun getAllStickersPaged(): Flow<PagingData<StickerListItem>>
     fun getMissingStickers(): Flow<List<Sticker>>
+    fun getMissingStickersPaged(): Flow<PagingData<StickerListItem>>
     fun getRepeatedStickers(): Flow<List<Sticker>>
     fun getStickerById(stickerId: String): Flow<Sticker?>
     fun getCollectionStats(): Flow<CollectionStats>
