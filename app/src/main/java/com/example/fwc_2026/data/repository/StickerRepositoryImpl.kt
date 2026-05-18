@@ -59,6 +59,23 @@ class StickerRepositoryImpl @Inject constructor(
             entities.map { StickerMapper.toDomain(it) }
         }
 
+    override fun getMissingStickersPaged(): Flow<PagingData<StickerListItem>> =
+        Pager(
+            config = PagingConfig(pageSize = 40, enablePlaceholders = false)
+        ) {
+            dao.getMissingStickersPaged()
+        }.flow.map { pagingData ->
+            pagingData
+                .map { entity -> StickerListItem.StickerItem(StickerMapper.toDomain(entity)) }
+                .insertSeparators { before: StickerListItem.StickerItem?, after: StickerListItem.StickerItem? ->
+                    if (after != null && (before == null || before.sticker.categoryCode != after.sticker.categoryCode)) {
+                        StickerListItem.CategoryHeader(after.sticker.categoryCode, after.sticker.categoryName)
+                    } else {
+                        null
+                    }
+                }
+        }
+
     override fun getStickerById(stickerId: String): Flow<Sticker?> =
         dao.getStickerById(stickerId).map { entity ->
             entity?.let { StickerMapper.toDomain(it) }
